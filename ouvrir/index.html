@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="YouPub">
+<title>YouPub</title>
+<link rel="icon" href="../mark.svg"><link rel="apple-touch-icon" href="../icon.png">
+<script>
+const setup=new URLSearchParams(location.search).has('ajouter');
+if(setup)history.replaceState(null,'',location.pathname);
+else if(!(navigator.standalone || matchMedia('(display-mode: standalone)').matches))location.replace('https://m.youtube.com/');
+</script>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{display:grid;place-items:center;min-height:100svh}.home{margin:28px auto;width:min(430px,91vw);padding:24px;border-radius:33px;text-align:center}.icon{margin:0 auto 15px}h1{font-size:38px}ol{text-align:left;padding-left:23px;margin:26px 0}li{margin:16px 0;padding-left:5px;color:var(--muted);text-wrap:pretty}li::marker{font-weight:bold;color:var(--action)}
+</style>
+</head>
+<body>
+<div class="sea"></div>
+<section class="home glass">
+<img class="icon" src="../mark.svg" alt="" width="90" height="90">
+<h1>YouPub</h1>
+<div id="instructions" hidden>
+<ol>
+<li>Dans Safari, touche <b>Partager</b> <svg class="inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7.5 9.5H6A2 2 0 0 0 4 11.5V20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2h-1.5"/></svg> puis <b>Sur l’écran d’accueil</b>.</li>
+<li>Si l’option <b>Ouvrir comme app web</b> apparaît, désactive-la pour garder les extensions de Safari.</li>
+<li>Touche <b>Ajouter</b>. Pour que l’icône ouvre bien Safari, choisis-le comme navigateur par défaut.</li>
+</ol>
+</div>
+<p id="standalone" hidden>Ouvre ce lien dans Safari pour utiliser Userscripts. Pour recréer l’icône, désactive l’option « Ouvrir comme app web ».</p>
+<a class="primary" href="https://m.youtube.com/">Ouvrir YouTube</a>
+<a class="next" href="../">Retour à l’installation</a>
+</section>
+<script>document.getElementById(setup?'instructions':'standalone').hidden=false</script>
+</body></html>

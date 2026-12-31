@@ -1,1 +1,82 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouPub</title><h1>YouPub</h1><p>Installation en préparation.</p></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eaf4ff">
+<meta name="description" content="Passe les annonces et les passages sponsorisés sur YouTube dans Safari. Installation gratuite sur iPhone avec Userscripts.">
+<meta property="og:title" content="YouPub pour iPhone">
+<meta property="og:description" content="Retrouve ton compte YouTube dans Safari. Installe YouPub gratuitement en trois étapes.">
+<meta property="og:url" content="https://pxel-studio.github.io/youpub/">
+<meta property="og:image" content="https://pxel-studio.github.io/youpub/share.png">
+<title>YouPub pour iPhone</title>
+<link rel="icon" href="mark.svg"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7.5 9.5H6A2 2 0 0 0 4 11.5V20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2h-1.5"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="10" rx="2.3"/><path d="M3.5 17h17m-17 4h17"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4.5 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+</defs></svg>
+<div class="sea" aria-hidden="true"></div>
+<div class="layout">
+<header>
+<span class="brand"><svg viewBox="0 0 36 25"><path d="M2 5Q2 1 6 3L18 11Q20 12.5 18 14L6 22Q2 24 2 20ZM17 5Q17 1 21 3L33 11Q35 12.5 33 14L21 22Q17 24 17 20Z"/></svg>YouPub</span>
+<button class="glass share" id="send"><svg><use href="#share"/></svg>Partager</button>
+</header>
+<main>
+<section class="hero">
+<img class="icon" src="mark.svg" width="136" height="136" alt="">
+<h1>YouPub</h1>
+<p>Saute les passages sponsorisés et filtre les annonces YouTube dans Safari.</p>
+<div class="qr"><img src="qr.svg" alt="Code QR vers cette page" width="86" height="86"><div><strong>Sur ton iPhone</strong><p>Scanne ce code et ouvre le lien dans Safari.</p></div></div>
+</section>
+<section class="guide glass" aria-label="Installation sur iPhone">
+<div class="heading"><h2>Installation</h2><span id="mode">Gratuit</span></div>
+<div hidden id="browser"><p>Ouvre ce lien dans Safari pour activer l’extension.</p><button id="copy">Copier le lien</button></div>
+<article>
+<h3><button class="step" aria-controls="one" aria-expanded="true"><span>1</span>Activer Userscripts<svg><use href="#chev"/></svg></button></h3>
+<div id="one" class="stepbody">
+<a class="primary" id="store" href="https://apps.apple.com/fr/app/userscripts/id1463298887" target="_blank" rel="noopener noreferrer">Obtenir Userscripts<svg><use href="#open"/></svg></a>
+<p>Ouvre l’app une fois, puis reviens ici dans Safari.</p>
+<p>Touche <svg class="inline" role="img" aria-label="Menu de la page"><use href="#page"/></svg> dans la barre d’adresse, puis <b>Gérer les extensions</b>. Active <b>Userscripts</b>.</p>
+<button class="next">Continuer<svg><use href="#arr"/></svg></button>
+</div>
+</article>
+<article>
+<h3><button class="step" aria-controls="two" aria-expanded="false"><span>2</span>Installer YouPub<svg><use href="#chev"/></svg></button></h3>
+<div id="two" class="stepbody" hidden>
+<p>Le script s’ouvre dans un nouvel onglet. Laisse le code affiché.</p>
+<a class="primary" id="install" href="YouPub.user.js" target="_blank" rel="noopener noreferrer">Ouvrir le script<svg><use href="#open"/></svg></a>
+<p>Dans cet onglet, touche <svg class="inline" role="img" aria-label="Menu de la page"><use href="#page"/></svg> puis <b>Userscripts</b>. Autorise l’accès à ce site et touche <b>Install</b>. Reviens ensuite ici.</p>
+<button class="next">Continuer<svg><use href="#arr"/></svg></button>
+</div>
+</article>
+<article>
+<h3><button class="step" aria-controls="three" aria-expanded="false"><span>3</span>Ouvrir YouTube<svg><use href="#chev"/></svg></button></h3>
+<div id="three" class="stepbody" hidden>
+<p>Sur YouTube, autorise <b>Userscripts</b> dans le menu de Safari <svg class="inline" role="img" aria-label="Menu de la page"><use href="#page"/></svg>. Actualise la page.</p>
+<a class="primary" href="ouvrir/" target="_blank" rel="noopener noreferrer">Ouvrir YouTube<svg><use href="#open"/></svg></a>
+<p>Le bouton bleu <svg class="skip" viewBox="0 0 30 20" aria-label="Avance rapide" role="img"><path d="M2 4Q2 1 5 3L15 10 5 17Q2 19 2 16ZM14 4Q14 1 17 3L28 10 17 17Q14 19 14 16Z"/></svg> en haut de YouTube indique que YouPub est chargé. Connecte‑toi sur YouTube comme d’habitude.</p>
+<a class="next" href="ouvrir/?ajouter">Ajouter l’icône YouPub<svg><use href="#arr"/></svg></a>
+</div>
+</article>
+</section>
+</main>
+<footer><button id="help">Besoin d’aide ?</button><i></i><a href="https://github.com/pxel-studio/youpub#données" rel="noreferrer">Code et confidentialité</a></footer>
+</div>
+<dialog id="faq" aria-labelledby="faq-title"><div class="heading"><h2 id="faq-title">Aide</h2><button aria-label="Fermer" id="close">OK</button></div>
+<details><summary>Je vois des lignes de code</summary><p>C’est le script. Garde cet onglet ouvert et touche le menu de la page, puis Userscripts et Install. Si Safari télécharge le fichier, place YouPub.user.js dans le dossier indiqué par l’app Userscripts.</p></details>
+<details><summary>Userscripts n’apparaît pas</summary><p>Vérifie que tu es dans Safari. Dans Réglages, ouvre Apps, Safari, puis Extensions. Active Userscripts. Autorise l’accès à pxel-studio.github.io pour installer le script, puis à YouTube pour l’utiliser.</p></details>
+<details><summary>L’app YouTube s’ouvre</summary><p>Saisis <b>m.youtube.com</b> directement dans la barre d’adresse de Safari. Pour l’icône d’accueil, choisis Safari comme navigateur par défaut.</p></details>
+<details><summary>Une publicité reste visible</summary><p>YouPub agit dans Safari sur les vidéos classiques. Certaines annonces et collaborations peuvent encore passer. Touche le bouton bleu en haut de YouTube pour vérifier les réglages.</p></details>
+<details><summary>Comment retirer YouPub ?</summary><p>Ouvre Userscripts depuis le menu de Safari sur YouTube, désactive YouPub, puis actualise l’onglet.</p></details>
+</dialog>
+<div id="status" role="status"></div>
+</body></html>

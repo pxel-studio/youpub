@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="a" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#f9fcff"/><stop offset=".54" stop-color="#e4f4ff"/><stop offset="1" stop-color="#b5cbff"/></linearGradient>
+ <linearGradient id="b" x1=".2" x2=".65" y1="0" y2=".93"><stop stop-color="#ebfbff"/><stop offset=".35" stop-color="#afdcff"/><stop offset=".52" stop-color="#77baff"/><stop offset=".65" stop-color="#88ccff"/><stop offset="1" stop-color="#ebeaff"/></linearGradient>
+ <linearGradient id="c" x1=".24" x2=".5" y1=".34" y2=".7"><stop stop-color="#a4ebff"/><stop offset=".47" stop-color="#eaffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="d" x1="0" x2="1" y1="0" y2=".7"><stop stop-color="#87bdff"/><stop offset=".24" stop-color="#e4f7ff"/><stop offset=".58" stop-color="#a9deff"/><stop offset=".88" stop-color="#839fff"/><stop offset="1" stop-color="#afbaf6"/></linearGradient>
+ <radialGradient id="e"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="f" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<path fill="url(#a)" d="M0 0H1600V1040H0Z"/>
+<g filter="url(#f)" opacity=".55"><path fill="#84c2ff" d="M-90 100C700 260 780 -240 1350 -10C831 -115 602 455 -120 360Z"/><path fill="#8596ff" d="M1000 1090Q1400 300 1800 170V1100Z"/></g>
+<path d="M-50 183C713 474 906 -238 1660 46L1600 -200H-70Z" fill="url(#c)" opacity=".8" stroke="#fff" stroke-width="2"/>
+<path d="M-90 840C400 1063 865 655 1163 373Q1430 122 1730 170V1100H-90Z" fill="url(#b)" stroke="#fff" stroke-width="3"/>
+<path d="M-40 895C510 1109 1065 455 1328 294C816 621 595 1120 -40 1010Z" fill="#489aff" opacity=".64" filter="url(#f)"/>
+<path d="M-90 887C673 1115 860 532 1488 305C1155 436 820 1024 502 1110H-90Z" fill="url(#c)" stroke="#fff" stroke-opacity=".68" stroke-width="2"/>
+<path d="M-45 526C341 942 1127 789 1720 1169H-70Z" fill="url(#d)" stroke="#fff" stroke-width="3" opacity=".83"/>
+<path d="M-30 590C278 858 1011 775 1460 1070C544 774 305 946 -30 590Z" fill="white" opacity=".66" filter="url(#f)"/>
+<path d="M-50 608C443 1033 1120 596 1660 981V1170H-70Z" fill="url(#d)" opacity=".45" stroke="white" stroke-width="2"/>
+<ellipse cx="551" cy="480" rx="730" ry="540" fill="url(#e)" opacity=".88"/>
+</svg>

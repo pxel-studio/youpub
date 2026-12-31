@@ -1,0 +1,28 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="o" x1=".2" y1="0" x2=".73" y2="1"><stop stop-color="#7feaff"/><stop offset=".37" stop-color="#168fff"/><stop offset=".75" stop-color="#0944ed"/><stop offset="1" stop-color="#4830bd"/></linearGradient>
+ <radialGradient id="v" cx=".2" cy=".87" r=".83"><stop stop-color="#05edff"/><stop offset=".54" stop-color="#38bdff" stop-opacity=".4"/><stop offset=".95" stop-color="#5846ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="r" x1="0" y1="1" x2=".82" y2=".3"><stop stop-color="#f0fcff"/><stop offset=".55" stop-color="#a1eaff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="l" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#e7faff" stop-opacity=".22"/><stop offset=".74" stop-color="#4ab7ff" stop-opacity=".2"/><stop offset="1" stop-color="#ffe2ff" stop-opacity=".75"/></linearGradient>
+ <linearGradient id="p" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#effaff"/><stop offset=".91" stop-color="#98d4fa"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <filter id="s" width="160%" height="160%" x="-25%" y="-25%"><feGaussianBlur stdDeviation="7"/></filter>
+ <path id="a" d="M66 87C66 72 76 66 89 74L157 115Q176 128 157 141L89 182C76 190 66 184 66 169Z"/>
+ <path id="sq" d="M128 5C186 5 211 5 231 25S251 70 251 128 251 211 231 231 186 251 128 251 45 251 25 231 5 186 5 128 5 45 25 25 70 5 128 5"/>
+ <clipPath id="b"><use href="#sq"/></clipPath>
+</defs>
+<use href="#sq" fill="url(#o)"/>
+<g clip-path="url(#b)">
+ <path d="M-50 160Q103 191 235 -40L266 290H0Z" fill="url(#v)"/>
+ <path d="M-55 175C134 239 122 67 310 70V300H0Z" fill="url(#v)" stroke="url(#r)" stroke-width="1.5"/>
+ <path d="M-50 218C87 264 155 139 300 44V310H-30Z" fill="#1309b4" opacity=".19"/>
+ <use href="#sq" fill="none" stroke="#fff" stroke-width="14" opacity=".4" filter="url(#s)"/>
+ <use href="#sq" transform="translate(128 128) scale(.964) translate(-128 -128)" fill="none" stroke="url(#l)" stroke-width="3"/>
+ <path d="M10 128C10 22 17 10 128 10" fill="none" stroke="white" opacity=".68" stroke-width="2"/>
+ <g transform="translate(-10 0)">
+ <g fill="#071259" opacity=".44" filter="url(#s)" transform="translate(1 9)"><use href="#a"/><use href="#a" x="51"/></g>
+ <use href="#a" x="51" fill="url(#r)" stroke="#d3faff" stroke-width="2"/>
+ <use href="#a" x="51" transform="translate(0 -3)" fill="url(#p)" opacity=".64"/>
+ <use href="#a" fill="url(#p)" stroke="white" stroke-width="2.6"/>
+ <path d="M69 121V88Q69 66 89 78L121 97" fill="none" stroke="white" stroke-width="3"/>
+ </g>
+</g></svg>
