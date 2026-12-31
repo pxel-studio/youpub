@@ -10,7 +10,7 @@ YouPub saute les passages sponsorisés sur le site mobile de YouTube. L’extens
 - À défaut de repères valides, le script analyse sur l’appareil les transcriptions françaises et anglaises disponibles. La reconnaissance de texte à l’écran dépend des capacités du navigateur et des autorisations de lecture de la vidéo.
 - Certaines annonces peuvent rester visibles. Le script ne fonctionne pas dans l’app YouTube. Les Shorts et les directs ne sont pas pris en charge pour le saut des collaborations.
 
-Sur `fr.borntobefuck.com`, YouPub coupe le son des annonces du lecteur, accélère leur lecture si possible et appuie sur « Skip » dès que le bouton devient actif. Ce module fonctionne localement, sans contacter SponsorBlock.
+Sur `fr.borntobefuck.com`, le bouton « YouPub actif » permet de désactiver le filtrage sur ce site. Quand le lecteur est déjà intégré à la page, YouPub masque l’annonce et le compteur de clics sans ouvrir les liens publicitaires. La vérification d’âge reste en place. Ce module fonctionne localement, sans contacter SponsorBlock.
 
 ## Données
 

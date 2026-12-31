@@ -55,8 +55,11 @@ try{savedStep=Number(localStorage.getItem(key))}catch{}
 openStep(savedStep);
 function installed(){
   if(!document.documentElement.hasAttribute('data-youpub-installed'))return;
-  byId('mode').textContent='Script détecté';
-  openStep(2);
+  const current=document.documentElement.getAttribute('data-youpub-installed');
+  const latest='1.1.1';
+  byId('mode').textContent=/^\d+\.\d+\.\d+$/.test(current)?'YouPub '+current:'Script détecté';
+  if(current!==latest)byId('install').firstChild.textContent='Mettre à jour vers '+latest;
+  openStep(current===latest?2:1);
   watch.disconnect();
 }
 const watch=new MutationObserver(installed);

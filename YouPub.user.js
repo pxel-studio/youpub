@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouPub
 // @namespace    https://pxel-studio.github.io/youpub/
-// @version      1.1.0
+// @version      1.1.1
 // @description  Filtre les annonces sur YouTube et BTBF, et passe les collaborations signalées sur YouTube.
 // @match        https://fr.borntobefuck.com/*
 // @match        https://m.youtube.com/*
@@ -19,45 +19,94 @@
 (()=>{
 'use strict';
 if(self!==top || location.hostname!=='fr.borntobefuck.com')return;
-let enabled=false, held=null, last=null, lastTime=0;
-function release(){
-  if(!held)return;
-  const {video,muted,speed,rate}=held;
-  held=null;
-  if(video.playbackRate===rate)video.playbackRate=speed;
-  if(video.muted&&!muted)video.muted=false;
+let enabled=false;
+const key='youpub.btbf.enabled';
+let host,control,style,observer;
+function mount(){
+  if(!document.body)return;
+  if(!host){
+    host=document.createElement('div');
+    host.id='youpub-controls';
+    host.style.cssText='position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483646';
+    const root=host.attachShadow({mode:'open'});
+    const css=document.createElement('style');
+    css.textContent='button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #fff5;border-radius:28px;background:#161622ba;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:white;font:600 13px system-ui;box-shadow:0 3px 14px #0003;cursor:pointer;touch-action:manipulation}svg{width:18px;height:18px;fill:white;padding:3px 5px;border-radius:16px;background:linear-gradient(150deg,#46bbff,#0069f8 65%,#2353ee)}button[aria-pressed=false] svg{filter:grayscale(1)}button:active{transform:scale(.96)}';
+    control=document.createElement('button');
+    control.type='button';
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    const path=document.createElementNS(icon.namespaceURI,'path');
+    path.setAttribute('d','M3 6Q3 4 5 5L13 11Q14 12 13 13L5 19Q3 20 3 18ZM13 6Q13 4 15 5L22 11Q23 12 22 13L15 19Q13 20 13 18Z');
+    icon.append(path);control.append(icon,document.createElement('span'));
+    control.addEventListener('click',()=>save(!enabled));
+    root.append(css,control);
+    style=document.createElement('style');
+    style.textContent=`
+    .player-wrapper .player-container > [data-yp-ad]{display:none!important}
+    html:not(.age-adult) .player-wrapper:has([data-yp-ad]) .age-verif-player-overlay--deferred{display:flex}`;
+  }
+  if(!host.isConnected)document.body.append(host);
+  if(enabled&&!style.isConnected)document.body.append(style);
+  if(control.getAttribute('aria-pressed')!==String(enabled)){
+    control.setAttribute('aria-pressed',String(enabled));
+    control.lastChild.textContent=enabled?'YouPub actif':'YouPub désactivé';
+  }
 }
-const visible=e=>e && e.getClientRects().length && getComputedStyle(e).visibility==='visible';
+const paused=new Map();
 function tick(){
-  const box=enabled && location.pathname.startsWith('/watch/') && document.querySelector('.player-wrapper .pi-container');
-  if(!visible(box)||Array.from(document.querySelectorAll('.age-verif-player-overlay,.age-verif-modal,.age-gate-verify,.restricted-player-overlay,.pymt-overlay')).some(visible)){
-    release();return;
+  mount();
+  const blocked=new Set();
+  const videos=new Set();
+  if(enabled && location.pathname.startsWith('/watch/')){
+    for(const frame of document.querySelectorAll('.player-wrapper .player-container > iframe.active-video-player[src]')){
+      if(!frame.src.startsWith(location.origin+'/videos/'))continue;
+      for(const el of frame.parentElement.children){
+        if(el.matches('button.gate-layer')){
+          const label=el.querySelector('.overlay-counter')?.textContent.trim()||'';
+          if(/^(?:[1-9]\d?\s+clics?\s+restants?|[1-9]\d?\s+clicks?\s+left)$/i.test(label))blocked.add(el);
+        }
+        if(!el.matches('.pi-container')||!el.querySelector('button.pi-skip-btn'))continue;
+        const ad=el.querySelector('video');
+        if(!ad)continue;
+        blocked.add(el);videos.add(ad);
+        if(!paused.has(ad))paused.set(ad,{auto:ad.autoplay,muted:ad.muted,resume:!ad.paused||ad.autoplay});
+        if(ad.autoplay)ad.autoplay=false;
+        if(!ad.muted)ad.muted=true;
+        if(!ad.paused)ad.pause();
+      }
+    }
   }
-  const ad=box.querySelector('video');
-  const btn=box.querySelector('button.pi-skip-btn');
-  if(!btn||!ad||box.closest('.restricted-player-overlay,.age-verif-player-overlay')){release();return}
-  if(held?.video!==ad){
-    release();
-    held={video:ad,muted:ad.muted,speed:ad.playbackRate,rate:ad.playbackRate};
-    if(!ad.muted)ad.muted=true;
+  for(const node of document.querySelectorAll('[data-yp-ad]')){
+    if(!blocked.has(node))node.removeAttribute('data-yp-ad');
   }
-  if(!ad.paused && Number.isFinite(ad.duration) && held.rate===held.speed && ad.playbackRate===held.speed){
-    try{ad.playbackRate=16;held.rate=ad.playbackRate}catch{}
+  for(const node of blocked)node.toggleAttribute('data-yp-ad',true);
+  for(const [video,state] of paused){
+    if(videos.has(video))continue;
+    paused.delete(video);
+    if(video.isConnected && video.closest('.pi-container')){
+      video.autoplay=state.auto;video.muted=state.muted;
+      if(!enabled && state.resume)video.play().catch(()=>{});
+    }
   }
-  if(!visible(btn)||btn.disabled||btn.matches('.is-disabled,[aria-disabled=true]')||
-     !/^(?:skip(?: ad)?|passer(?: la pub(?:licité)?)?)$/i.test(btn.innerText.trim()))return;
-  if(last===btn && Date.now()-lastTime<1500)return;
-  last=btn;lastTime=Date.now();btn.click();
 }
-let timer;
 function activate(on){
-  clearInterval(timer);enabled=on;
-  if(!on){release();return}
-  timer=setInterval(tick,180);tick();
+  enabled=on;
+  observer?.disconnect();
+  tick();
+  if(!on){style?.remove();return}
+  observer=new MutationObserver(tick);
+  observer.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','class']});
 }
-window.addEventListener('pagehide',release);
-document.addEventListener('playing',event=>{if(event.target.closest?.('.pi-container'))tick()},true);
-activate(true);
+document.addEventListener('DOMContentLoaded',tick);
+window.addEventListener('pageshow',tick);
+for(const type of ['play','playing','loadedmetadata'])document.addEventListener(type,event=>{if(enabled&&event.target.closest?.('.pi-container'))tick()},true);
+function save(value){
+  try{localStorage.setItem(key,String(value))}catch{}
+  activate(value);
+}
+let initial=true;
+try{initial=localStorage.getItem(key)!=='false'}catch{}
+activate(initial);
 })();
 
 // Repères SponsorBlock, CC BY-NC-SA 4.0 • https://sponsor.ajay.app/
@@ -65,7 +114,7 @@ activate(true);
 'use strict';
 if(self!==top)return;
 if(location.hostname==='pxel-studio.github.io'){
-  const ready=()=>document.documentElement?.setAttribute('data-youpub-installed','1.1.0');
+  const ready=()=>document.documentElement?.setAttribute('data-youpub-installed','1.1.1');
   ready();document.addEventListener('DOMContentLoaded',ready,{once:true});
   return;
 }
