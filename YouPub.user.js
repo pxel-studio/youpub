@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name         YouPub
 // @namespace    https://pxel-studio.github.io/youpub/
-// @version      1.0.0
-// @description  Filtre les annonces et saute les passages sponsorisés sur YouTube dans Safari.
+// @version      1.1.0
+// @description  Filtre les annonces sur YouTube et BTBF, et passe les collaborations signalées sur YouTube.
+// @match        https://fr.borntobefuck.com/*
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
 // @match        https://pxel-studio.github.io/youpub/*
@@ -15,12 +16,56 @@
 // ==/UserScript==
 
 // Safari sur iPhone • Menu de la page → Userscripts → Installer
+(()=>{
+'use strict';
+if(self!==top || location.hostname!=='fr.borntobefuck.com')return;
+let enabled=false, held=null, last=null, lastTime=0;
+function release(){
+  if(!held)return;
+  const {video,muted,speed,rate}=held;
+  held=null;
+  if(video.playbackRate===rate)video.playbackRate=speed;
+  if(video.muted&&!muted)video.muted=false;
+}
+const visible=e=>e && e.getClientRects().length && getComputedStyle(e).visibility==='visible';
+function tick(){
+  const box=enabled && location.pathname.startsWith('/watch/') && document.querySelector('.player-wrapper .pi-container');
+  if(!visible(box)||Array.from(document.querySelectorAll('.age-verif-player-overlay,.age-verif-modal,.age-gate-verify,.restricted-player-overlay,.pymt-overlay')).some(visible)){
+    release();return;
+  }
+  const ad=box.querySelector('video');
+  const btn=box.querySelector('button.pi-skip-btn');
+  if(!btn||!ad||box.closest('.restricted-player-overlay,.age-verif-player-overlay')){release();return}
+  if(held?.video!==ad){
+    release();
+    held={video:ad,muted:ad.muted,speed:ad.playbackRate,rate:ad.playbackRate};
+    if(!ad.muted)ad.muted=true;
+  }
+  if(!ad.paused && Number.isFinite(ad.duration) && held.rate===held.speed && ad.playbackRate===held.speed){
+    try{ad.playbackRate=16;held.rate=ad.playbackRate}catch{}
+  }
+  if(!visible(btn)||btn.disabled||btn.matches('.is-disabled,[aria-disabled=true]')||
+     !/^(?:skip(?: ad)?|passer(?: la pub(?:licité)?)?)$/i.test(btn.innerText.trim()))return;
+  if(last===btn && Date.now()-lastTime<1500)return;
+  last=btn;lastTime=Date.now();btn.click();
+}
+let timer;
+function activate(on){
+  clearInterval(timer);enabled=on;
+  if(!on){release();return}
+  timer=setInterval(tick,180);tick();
+}
+window.addEventListener('pagehide',release);
+document.addEventListener('playing',event=>{if(event.target.closest?.('.pi-container'))tick()},true);
+activate(true);
+})();
+
 // Repères SponsorBlock, CC BY-NC-SA 4.0 • https://sponsor.ajay.app/
 (()=>{
 'use strict';
 if(self!==top)return;
 if(location.hostname==='pxel-studio.github.io'){
-  const ready=()=>document.documentElement?.setAttribute('data-youpub-installed','1.0.0');
+  const ready=()=>document.documentElement?.setAttribute('data-youpub-installed','1.1.0');
   ready();document.addEventListener('DOMContentLoaded',ready,{once:true});
   return;
 }
